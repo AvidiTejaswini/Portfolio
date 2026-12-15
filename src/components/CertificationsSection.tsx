@@ -32,7 +32,7 @@ function getKindColor(kind: CredentialItem["kind"]) {
 
 export default function CertificationsSection() {
   const width = useHydratedWidth();
-  const isDesktop = width >= 960;
+  const isDesktop = width >= 900;
   const isTwoCol = width >= 640;
   const [activeTab, setActiveTab] = useState<(typeof TABS)[number]>("All");
 

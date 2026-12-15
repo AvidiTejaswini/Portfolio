@@ -46,8 +46,8 @@ export default function Navbar() {
           <Sparkles size={15} color={COLORS.purple} />
         </Pressable>
 
-        {/* Centered Floating Pill Nav (Desktop) */}
-        <div className="hidden lg:flex">
+        {/* Centered Floating Pill Nav (Desktop & Mobile Desktop-Site >= 900px) */}
+        <div className="hidden min-[900px]:flex">
           <View style={styles.pillNav}>
             {NAV_LINKS.map((item) => {
               const active = activeHref === item.href;
@@ -72,7 +72,7 @@ export default function Navbar() {
         </div>
 
         {/* Right Download CV CTA (Desktop) & Mobile Menu Toggle */}
-        <div className="hidden lg:flex">
+        <div className="hidden min-[900px]:flex">
           <a
             href={PROFILE.resumePath}
             download="Avidi_Tejaswini_Resume.pdf"
@@ -82,7 +82,7 @@ export default function Navbar() {
             <Download size={14} />
           </a>
         </div>
-        <div className="flex lg:hidden">
+        <div className="flex min-[900px]:hidden">
           <Pressable
             onPress={() => setMobileOpen((prev) => !prev)}
             style={styles.menuBtn}
@@ -98,7 +98,7 @@ export default function Navbar() {
       </View>
 
       {mobileOpen && (
-        <div className="lg:hidden">
+        <div className="min-[900px]:hidden">
           <View style={styles.mobileDrawer}>
             {NAV_LINKS.map((item) => (
               <Pressable
@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(255, 255, 255, 0.78)",
   },
   navLink: {
-    paddingHorizontal: 13,
+    paddingHorizontal: 11,
     paddingVertical: 6,
     borderRadius: 999,
   },

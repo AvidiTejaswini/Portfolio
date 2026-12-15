@@ -257,7 +257,9 @@ export default function SkillsSection() {
             const isVisible = isMobile ? absOffset === 0 : absOffset <= 1;
             const isCenter = offset === 0;
 
-            const translateX = isMobile ? offset * 340 : offset * 335;
+            const translateX = isMobile
+              ? offset * 340
+              : offset * (width < 1100 ? 270 : 335);
             const translateZ = isMobile ? 0 : isCenter ? 20 : -90;
             const rotateY = isMobile ? 0 : offset * -16;
             const scale = isCenter ? 1 : 0.9;

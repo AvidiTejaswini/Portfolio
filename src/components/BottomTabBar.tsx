@@ -21,7 +21,7 @@ const TABS = [
 
 export default function BottomTabBar() {
   const width = useHydratedWidth();
-  const isMobile = width < 960;
+  const isMobile = width < 900;
 
   const jumpTo = (id: string) => {
     if (typeof document === "undefined") return;

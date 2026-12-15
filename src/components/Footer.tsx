@@ -10,7 +10,7 @@ import { COLORS } from "@/theme/rnTheme";
 
 export default function Footer() {
   const width = useHydratedWidth();
-  const isMobile = width < 960;
+  const isMobile = width < 900;
 
   return (
     <View

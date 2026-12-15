@@ -42,7 +42,7 @@ const PROJECT_RENDER_IMAGES: Record<string, string> = {
 
 export default function ProjectsSection() {
   const width = useHydratedWidth();
-  const isThreeCol = width >= 980;
+  const isThreeCol = width >= 900;
   const isTwoCol = width >= 660;
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>(
     "Company Projects"

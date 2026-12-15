@@ -150,7 +150,7 @@ const HERO_TITLES = [
 
 export default function HeroSection() {
   const width = useHydratedWidth();
-  const isDesktop = width >= 920;
+  const isDesktop = width >= 900;
   const isMobile = width < 640;
   const [roleIndex, setRoleIndex] = useState(0);
   const [cursorTilt, setCursorTilt] = useState({ x: 0, y: 0, hover: false });

@@ -63,7 +63,14 @@ export default function ContactSection() {
                 </View>
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={styles.infoLabel}>Email</Text>
-                  <Text style={styles.infoValue}>{PROFILE.email}</Text>
+                  <Text
+                    style={[
+                      styles.infoValue,
+                      !isTwoCol && { fontSize: 12 },
+                    ]}
+                  >
+                    {PROFILE.email}
+                  </Text>
                 </View>
                 <Pressable onPress={copyEmail} style={styles.copyBtn}>
                   {copied ? (
@@ -163,14 +170,14 @@ const styles = StyleSheet.create({
   infoCard: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
+    gap: 9,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: "rgba(169, 114, 145, 0.22)",
     borderBottomWidth: 3,
     borderBottomColor: "rgba(169, 114, 145, 0.42)",
     backgroundColor: "#ffffff",
-    padding: 13,
+    padding: 12,
   },
   circleIcon: {
     width: 36,

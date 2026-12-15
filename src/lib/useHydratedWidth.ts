@@ -1,19 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useWindowDimensions } from "react-native";
 
 /**
- * Returns a consistent viewport width during SSR and initial client hydration
- * to prevent React hydration mismatches with React Native Web's useWindowDimensions().
+ * Returns the CSS layout viewport width (matching @media queries even under
+ * mobile "Desktop site" zoom where visualViewport scaling differs) with a
+ * consistent SSR default to prevent React hydration mismatches.
  */
 export function useHydratedWidth(ssrDefault = 1200): number {
-  const { width } = useWindowDimensions();
-  const [mounted, setMounted] = useState(false);
+  const [width, setWidth] = useState<number>(ssrDefault);
 
   useEffect(() => {
-    setMounted(true);
+    const readWidth = () => {
+      const w = window.innerWidth || document.documentElement.clientWidth;
+      if (w > 0) setWidth(w);
+    };
+
+    readWidth();
+    window.addEventListener("resize", readWidth, { passive: true });
+    return () => window.removeEventListener("resize", readWidth);
   }, []);
 
-  return mounted && width > 0 ? width : ssrDefault;
+  return width;
 }

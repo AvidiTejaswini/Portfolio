@@ -8,7 +8,7 @@ import { COLORS } from "@/theme/rnTheme";
 
 export default function BackToTop() {
   const width = useHydratedWidth();
-  const isMobile = width < 960;
+  const isMobile = width < 900;
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
