@@ -1,0 +1,81 @@
+import { StyleSheet } from "react-native";
+
+export const COLORS = {
+  bgPrimary: "#fdf1f4",
+  bgSecondary: "#f5e2e0",
+  bgCard: "rgba(255, 255, 255, 0.78)",
+  bgCardSolid: "#ffffff",
+  bgGlass: "rgba(255, 245, 247, 0.82)",
+  borderSubtle: "rgba(169, 114, 145, 0.22)",
+  borderBlue: "rgba(201, 131, 127, 0.42)",
+  borderPurple: "rgba(169, 114, 145, 0.45)",
+  borderCyan: "rgba(201, 131, 127, 0.42)",
+  textPrimary: "#2a1620",
+  textSecondary: "#4b2c3b",
+  textMuted: "#7a5364",
+  blue: "#a97291",
+  blueLight: "#a97291",
+  cyan: "#c9837f",
+  cyanLight: "#a97291",
+  purple: "#a97291",
+  purpleLight: "#a97291",
+  indigo: "#c9837f",
+  emerald: "#059669",
+  amber: "#b45309",
+  rose: "#c9837f",
+} as const;
+
+export const sharedStyles = StyleSheet.create({
+  sectionContainer: {
+    width: "100%",
+    maxWidth: 1220,
+    alignSelf: "center",
+    paddingHorizontal: 20,
+    paddingVertical: 38,
+  },
+  sectionHeader: {
+    marginBottom: 40,
+    alignItems: "flex-start",
+  },
+  sectionEyebrow: {
+    fontSize: 12,
+    fontWeight: "700",
+    letterSpacing: 2.2,
+    textTransform: "uppercase",
+    color: COLORS.purple,
+    marginBottom: 10,
+  },
+  sectionTitle: {
+    fontSize: 34,
+    fontWeight: "800",
+    color: COLORS.textPrimary,
+    letterSpacing: -0.6,
+    marginBottom: 12,
+  },
+  sectionSubtitle: {
+    fontSize: 16,
+    lineHeight: 25,
+    color: COLORS.textMuted,
+    maxWidth: 680,
+  },
+  glassCard: {
+    backgroundColor: COLORS.bgCard,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+    borderRadius: 18,
+    padding: 24,
+  },
+  pillBadge: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: COLORS.borderPurple,
+    backgroundColor: "rgba(246, 196, 224, 0.35)",
+  },
+  pillText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: COLORS.purple,
+  },
+});

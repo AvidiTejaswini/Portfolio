@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fdf1f4;
+  --foreground: #2a1620;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #fdf1f4;
+  color: #2a1620;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #fdf1f4;
+  color: #2a1620;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(169, 114, 145, 0.25);
+  color: #2a1620;
+}
