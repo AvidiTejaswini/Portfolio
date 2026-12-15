@@ -36,10 +36,22 @@ interface SkillItem {
   color: string;
 }
 
+interface SkillTheme {
+  accent: string;
+  accentGradient: string;
+  cardBg: string;
+  borderColor: string;
+  borderInactive: string;
+  shadow: string;
+  chipBg: string;
+  chipBorder: string;
+}
+
 interface SkillSlide {
   id: string;
   title: string;
   icon: React.ComponentType<{ size?: number; color?: string }>;
+  theme: SkillTheme;
   skills: SkillItem[];
 }
 
@@ -48,6 +60,16 @@ const COMPACT_SKILL_SLIDES: SkillSlide[] = [
     id: "fullstack",
     title: "Full-Stack Development",
     icon: Layers,
+    theme: {
+      accent: "#0ea5e9",
+      accentGradient: "linear-gradient(90deg, #0284c7, #38bdf8)",
+      cardBg: "linear-gradient(145deg, #ffffff 0%, #e0f2fe 55%, #bae6fd 100%)",
+      borderColor: "rgba(14, 165, 233, 0.5)",
+      borderInactive: "rgba(14, 165, 233, 0.3)",
+      shadow: "0 20px 45px rgba(14, 165, 233, 0.25)",
+      chipBg: "rgba(255, 255, 255, 0.94)",
+      chipBorder: "rgba(14, 165, 233, 0.35)",
+    },
     skills: [
       { name: "React.js", icon: Code2, color: "#0ea5e9" },
       { name: "React Native", icon: Smartphone, color: "#6366f1" },
@@ -63,6 +85,16 @@ const COMPACT_SKILL_SLIDES: SkillSlide[] = [
     id: "ai-ml",
     title: "AI & Machine Learning",
     icon: BrainCircuit,
+    theme: {
+      accent: "#8b5cf6",
+      accentGradient: "linear-gradient(90deg, #7c3aed, #c084fc)",
+      cardBg: "linear-gradient(145deg, #ffffff 0%, #f3e8ff 55%, #e9d5ff 100%)",
+      borderColor: "rgba(139, 92, 246, 0.5)",
+      borderInactive: "rgba(139, 92, 246, 0.3)",
+      shadow: "0 20px 45px rgba(139, 92, 246, 0.25)",
+      chipBg: "rgba(255, 255, 255, 0.94)",
+      chipBorder: "rgba(139, 92, 246, 0.35)",
+    },
     skills: [
       { name: "Python", icon: FileCode2, color: "#3b82f6" },
       { name: "TensorFlow", icon: Cpu, color: "#f97316" },
@@ -78,6 +110,16 @@ const COMPACT_SKILL_SLIDES: SkillSlide[] = [
     id: "languages-db",
     title: "Languages & Databases",
     icon: Database,
+    theme: {
+      accent: "#10b981",
+      accentGradient: "linear-gradient(90deg, #059669, #34d399)",
+      cardBg: "linear-gradient(145deg, #ffffff 0%, #d1fae5 55%, #a7f3d0 100%)",
+      borderColor: "rgba(16, 185, 129, 0.5)",
+      borderInactive: "rgba(16, 185, 129, 0.3)",
+      shadow: "0 20px 45px rgba(16, 185, 129, 0.25)",
+      chipBg: "rgba(255, 255, 255, 0.94)",
+      chipBorder: "rgba(16, 185, 129, 0.35)",
+    },
     skills: [
       { name: "Python", icon: FileCode2, color: "#3b82f6" },
       { name: "Java", icon: Code2, color: "#ef4444" },
@@ -93,6 +135,16 @@ const COMPACT_SKILL_SLIDES: SkillSlide[] = [
     id: "cloud-qa",
     title: "Cloud, DevOps & Testing",
     icon: Cloud,
+    theme: {
+      accent: "#f97316",
+      accentGradient: "linear-gradient(90deg, #ea580c, #fb923c)",
+      cardBg: "linear-gradient(145deg, #ffffff 0%, #ffedd5 55%, #fed7aa 100%)",
+      borderColor: "rgba(249, 115, 22, 0.5)",
+      borderInactive: "rgba(249, 115, 22, 0.3)",
+      shadow: "0 20px 45px rgba(249, 115, 22, 0.25)",
+      chipBg: "rgba(255, 255, 255, 0.94)",
+      chipBorder: "rgba(249, 115, 22, 0.35)",
+    },
     skills: [
       { name: "AWS", icon: Cloud, color: "#f97316" },
       { name: "Microsoft Azure", icon: Cloud, color: "#0ea5e9" },
@@ -225,14 +277,32 @@ export default function SkillsSection() {
                 }}
               >
                 <div
-                  className={`flex min-h-[225px] flex-col justify-start rounded-2xl border p-6 backdrop-blur-md transition-shadow ${isCenter
-                    ? "border-[#a97291]/40 bg-gradient-to-br from-white via-[#fdf5f7] to-[#f7b7c2]/25 shadow-[0_20px_45px_rgba(169,114,145,0.22)]"
-                    : "border-[#a97291]/25 bg-gradient-to-br from-white/90 via-[#fdf1f4]/90 to-[#f4d1cc]/25 shadow-lg"
-                    }`}
+                  className="relative flex min-h-[225px] flex-col justify-start overflow-hidden rounded-2xl border p-6 backdrop-blur-md transition-shadow"
+                  style={{
+                    background: cat.theme.cardBg,
+                    borderColor: isCenter
+                      ? cat.theme.borderColor
+                      : cat.theme.borderInactive,
+                    boxShadow: isCenter
+                      ? cat.theme.shadow
+                      : "0 10px 25px rgba(15, 23, 42, 0.08)",
+                  }}
                 >
+                  <div
+                    className="absolute inset-x-0 top-0 h-1.5"
+                    style={{ background: cat.theme.accentGradient }}
+                  />
                   <View style={styles.cardHeader}>
-                    <View style={styles.iconSquare}>
-                      <HeaderIcon size={17} color={COLORS.purple} />
+                    <View
+                      style={[
+                        styles.iconSquare,
+                        {
+                          backgroundColor: cat.theme.accent,
+                          borderColor: cat.theme.accent,
+                        },
+                      ]}
+                    >
+                      <HeaderIcon size={17} color="#ffffff" />
                     </View>
                     <Text style={styles.cardTitle}>{cat.title}</Text>
                   </View>
@@ -241,7 +311,16 @@ export default function SkillsSection() {
                     {cat.skills.map((skill) => {
                       const SkillIcon = skill.icon;
                       return (
-                        <View key={skill.name} style={styles.skillChip}>
+                        <View
+                          key={skill.name}
+                          style={[
+                            styles.skillChip,
+                            {
+                              backgroundColor: cat.theme.chipBg,
+                              borderColor: cat.theme.chipBorder,
+                            },
+                          ]}
+                        >
                           <SkillIcon size={13} color={skill.color} />
                           <Text style={styles.skillText}>{skill.name}</Text>
                         </View>
@@ -272,7 +351,11 @@ export default function SkillsSection() {
             <Pressable
               key={cat.id}
               onPress={() => setActiveIndex(idx)}
-              style={[styles.dot, active && styles.dotActive]}
+              style={[
+                styles.dot,
+                active && styles.dotActive,
+                active && { backgroundColor: cat.theme.accent },
+              ]}
               accessibilityLabel={`Show ${cat.title}`}
             />
           );
