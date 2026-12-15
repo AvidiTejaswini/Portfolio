@@ -9,7 +9,6 @@ import {
 } from "react-native";
 import { useHydratedWidth } from "@/lib/useHydratedWidth";
 import {
-  Bot,
   BrainCircuit,
   ChevronLeft,
   ChevronRight,
@@ -50,6 +49,7 @@ interface SkillTheme {
 interface SkillSlide {
   id: string;
   title: string;
+  subtitle: string;
   icon: React.ComponentType<{ size?: number; color?: string }>;
   theme: SkillTheme;
   skills: SkillItem[];
@@ -57,8 +57,9 @@ interface SkillSlide {
 
 const COMPACT_SKILL_SLIDES: SkillSlide[] = [
   {
-    id: "fullstack",
-    title: "Full-Stack Development",
+    id: "frontend",
+    title: "Frontend",
+    subtitle: "Web & Mobile UI Architecture",
     icon: Layers,
     theme: {
       accent: "#0ea5e9",
@@ -73,17 +74,81 @@ const COMPACT_SKILL_SLIDES: SkillSlide[] = [
     skills: [
       { name: "React.js", icon: Code2, color: "#0ea5e9" },
       { name: "React Native", icon: Smartphone, color: "#6366f1" },
-      { name: "Node.js", icon: Server, color: "#10b981" },
-      { name: "Express.js", icon: Terminal, color: "#4b2c3b" },
-      { name: "FastAPI", icon: Cpu, color: "#14b8a6" },
+      { name: "Next.js", icon: Globe, color: "#0f172a" },
+      { name: "TypeScript", icon: FileCode2, color: "#2563eb" },
+      { name: "JavaScript (ES6+)", icon: Terminal, color: "#eab308" },
       { name: "Tailwind CSS", icon: Sparkles, color: "#06b6d4" },
-      { name: "HTML5 & CSS3", icon: Globe, color: "#f97316" },
-      { name: "REST APIs", icon: Link2, color: "#a97291" },
+      { name: "Material UI", icon: Layers, color: "#0284c7" },
+      { name: "HTML5 & CSS3", icon: Code2, color: "#f97316" },
     ],
   },
   {
-    id: "ai-ml",
-    title: "AI & Machine Learning",
+    id: "backend-api",
+    title: "Backend & APIs",
+    subtitle: "Server Runtime & API Design",
+    icon: Server,
+    theme: {
+      accent: "#ec4899",
+      accentGradient: "linear-gradient(90deg, #db2777, #f472b6)",
+      cardBg: "linear-gradient(145deg, #ffffff 0%, #fce7f3 55%, #fbcfe8 100%)",
+      borderColor: "rgba(236, 72, 153, 0.5)",
+      borderInactive: "rgba(236, 72, 153, 0.3)",
+      shadow: "0 20px 45px rgba(236, 72, 153, 0.25)",
+      chipBg: "rgba(255, 255, 255, 0.94)",
+      chipBorder: "rgba(236, 72, 153, 0.35)",
+    },
+    skills: [
+      { name: "Node.js", icon: Server, color: "#10b981" },
+      { name: "Express.js", icon: Terminal, color: "#4b2c3b" },
+      { name: "RESTful APIs", icon: Link2, color: "#a97291" },
+      { name: "GraphQL", icon: Cpu, color: "#e11d48" },
+    ],
+  },
+  {
+    id: "databases",
+    title: "Databases",
+    subtitle: "Relational & NoSQL Storage",
+    icon: Database,
+    theme: {
+      accent: "#10b981",
+      accentGradient: "linear-gradient(90deg, #059669, #34d399)",
+      cardBg: "linear-gradient(145deg, #ffffff 0%, #d1fae5 55%, #a7f3d0 100%)",
+      borderColor: "rgba(16, 185, 129, 0.5)",
+      borderInactive: "rgba(16, 185, 129, 0.3)",
+      shadow: "0 20px 45px rgba(16, 185, 129, 0.25)",
+      chipBg: "rgba(255, 255, 255, 0.94)",
+      chipBorder: "rgba(16, 185, 129, 0.35)",
+    },
+    skills: [
+      { name: "MongoDB", icon: Database, color: "#10b981" },
+      { name: "PostgreSQL", icon: Database, color: "#4f46e5" },
+      { name: "SQL", icon: Server, color: "#0ea5e9" },
+    ],
+  },
+  {
+    id: "cloud-devops",
+    title: "Cloud & DevOps",
+    subtitle: "Serverless Deployment & Pipelines",
+    icon: Cloud,
+    theme: {
+      accent: "#f97316",
+      accentGradient: "linear-gradient(90deg, #ea580c, #fb923c)",
+      cardBg: "linear-gradient(145deg, #ffffff 0%, #ffedd5 55%, #fed7aa 100%)",
+      borderColor: "rgba(249, 115, 22, 0.5)",
+      borderInactive: "rgba(249, 115, 22, 0.3)",
+      shadow: "0 20px 45px rgba(249, 115, 22, 0.25)",
+      chipBg: "rgba(255, 255, 255, 0.94)",
+      chipBorder: "rgba(249, 115, 22, 0.35)",
+    },
+    skills: [
+      { name: "GCP (Cloud Run)", icon: Cloud, color: "#2563eb" },
+      { name: "CI/CD", icon: GitBranch, color: "#ea580c" },
+    ],
+  },
+  {
+    id: "ai-core",
+    title: "AI/ML & Core Concepts",
+    subtitle: "Intelligence & Engineering Practices",
     icon: BrainCircuit,
     theme: {
       accent: "#8b5cf6",
@@ -98,62 +163,10 @@ const COMPACT_SKILL_SLIDES: SkillSlide[] = [
     skills: [
       { name: "Python", icon: FileCode2, color: "#3b82f6" },
       { name: "TensorFlow", icon: Cpu, color: "#f97316" },
-      { name: "Scikit-learn", icon: Sparkles, color: "#eab308" },
       { name: "NLP", icon: BrainCircuit, color: "#a97291" },
-      { name: "LLMs", icon: Bot, color: "#8b5cf6" },
-      { name: "RAG", icon: Database, color: "#c9837f" },
-      { name: "LangChain", icon: Link2, color: "#64748b" },
-      { name: "LangGraph & Agents", icon: GitBranch, color: "#ec4899" },
-    ],
-  },
-  {
-    id: "languages-db",
-    title: "Languages & Databases",
-    icon: Database,
-    theme: {
-      accent: "#10b981",
-      accentGradient: "linear-gradient(90deg, #059669, #34d399)",
-      cardBg: "linear-gradient(145deg, #ffffff 0%, #d1fae5 55%, #a7f3d0 100%)",
-      borderColor: "rgba(16, 185, 129, 0.5)",
-      borderInactive: "rgba(16, 185, 129, 0.3)",
-      shadow: "0 20px 45px rgba(16, 185, 129, 0.25)",
-      chipBg: "rgba(255, 255, 255, 0.94)",
-      chipBorder: "rgba(16, 185, 129, 0.35)",
-    },
-    skills: [
-      { name: "Python", icon: FileCode2, color: "#3b82f6" },
-      { name: "Java", icon: Code2, color: "#ef4444" },
-      { name: "JavaScript", icon: Terminal, color: "#eab308" },
-      { name: "SQL", icon: Database, color: "#0ea5e9" },
-      { name: "MongoDB", icon: Database, color: "#10b981" },
-      { name: "MySQL", icon: Server, color: "#0284c7" },
-      { name: "PostgreSQL", icon: Database, color: "#4f46e5" },
-      { name: "DSA & OOP", icon: Cpu, color: "#a97291" },
-    ],
-  },
-  {
-    id: "cloud-qa",
-    title: "Cloud, DevOps & Testing",
-    icon: Cloud,
-    theme: {
-      accent: "#f97316",
-      accentGradient: "linear-gradient(90deg, #ea580c, #fb923c)",
-      cardBg: "linear-gradient(145deg, #ffffff 0%, #ffedd5 55%, #fed7aa 100%)",
-      borderColor: "rgba(249, 115, 22, 0.5)",
-      borderInactive: "rgba(249, 115, 22, 0.3)",
-      shadow: "0 20px 45px rgba(249, 115, 22, 0.25)",
-      chipBg: "rgba(255, 255, 255, 0.94)",
-      chipBorder: "rgba(249, 115, 22, 0.35)",
-    },
-    skills: [
-      { name: "AWS", icon: Cloud, color: "#f97316" },
-      { name: "Microsoft Azure", icon: Cloud, color: "#0ea5e9" },
-      { name: "Docker", icon: Layers, color: "#2563eb" },
-      { name: "Git & GitHub", icon: GitBranch, color: "#1e293b" },
-      { name: "Linux", icon: Terminal, color: "#d97706" },
-      { name: "Selenium", icon: ShieldCheck, color: "#10b981" },
-      { name: "PyTest", icon: ShieldCheck, color: "#3b82f6" },
-      { name: "Postman & CI/CD", icon: Link2, color: "#c9837f" },
+      { name: "OOP", icon: Layers, color: "#8b5cf6" },
+      { name: "SDLC", icon: ShieldCheck, color: "#10b981" },
+      { name: "Agile", icon: Sparkles, color: "#ec4899" },
     ],
   },
 ];
@@ -161,7 +174,7 @@ const COMPACT_SKILL_SLIDES: SkillSlide[] = [
 export default function SkillsSection() {
   const width = useHydratedWidth();
   const isMobile = width < 760;
-  const [activeIndex, setActiveIndex] = useState(1);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [selectedTab, setSelectedTab] = useState<string>("all");
 
   const total = COMPACT_SKILL_SLIDES.length;
@@ -193,7 +206,7 @@ export default function SkillsSection() {
         <Pressable
           onPress={() => {
             setSelectedTab("all");
-            setActiveIndex(1);
+            setActiveIndex(0);
           }}
           style={[
             styles.filterPill,
@@ -230,7 +243,7 @@ export default function SkillsSection() {
         })}
       </View>
 
-      {/* Model 1: 4 Balanced 3D Coverflow Slides with Tech Icons */}
+      {/* 5 Balanced 3D Coverflow Slides with Tech Icons */}
       <div className="relative mx-auto flex w-full max-w-6xl items-center justify-center">
         {!isMobile && (
           <Pressable
@@ -314,7 +327,10 @@ export default function SkillsSection() {
                     >
                       <HeaderIcon size={17} color="#ffffff" />
                     </View>
-                    <Text style={styles.cardTitle}>{cat.title}</Text>
+                    <View style={styles.cardTitleGroup}>
+                      <Text style={styles.cardTitle}>{cat.title}</Text>
+                      <Text style={styles.cardSubtitle}>{cat.subtitle}</Text>
+                    </View>
                   </View>
 
                   <View style={styles.chipsWrap}>
@@ -489,10 +505,19 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  cardTitleGroup: {
+    flex: 1,
+  },
   cardTitle: {
     color: COLORS.textPrimary,
     fontSize: 16.5,
     fontWeight: "800",
+  },
+  cardSubtitle: {
+    color: COLORS.textMuted,
+    fontSize: 11.5,
+    fontWeight: "500",
+    marginTop: 1,
   },
   chipsWrap: {
     flexDirection: "row",

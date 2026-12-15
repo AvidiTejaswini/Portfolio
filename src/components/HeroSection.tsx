@@ -116,7 +116,7 @@ function FairSkinHeroImage() {
       {!ready && (
         <img
           src="/images/hero-model3.jpg"
-          alt="Avidi Tejaswini 3D Developer on Pedestal"
+          alt="Avidi Tejaswini 3D Developer on Pedestal with Full Stack and AI Skills"
           style={{
             maskImage:
               "radial-gradient(circle at 50% 50%, black 80%, transparent 100%)",
@@ -128,7 +128,7 @@ function FairSkinHeroImage() {
       )}
       <canvas
         ref={canvasRef}
-        aria-label="Avidi Tejaswini 3D Developer on Pedestal with React, Python, and AI"
+        aria-label="Avidi Tejaswini 3D Developer on Pedestal with React, Next.js, Node.js, GraphQL, MongoDB, PostgreSQL, GCP, and Python AI"
         style={{
           display: ready ? "block" : "none",
           maskImage:
