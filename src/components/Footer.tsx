@@ -5,12 +5,24 @@ import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { Mail } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
+import { useHydratedWidth } from "@/lib/useHydratedWidth";
 import { COLORS } from "@/theme/rnTheme";
 
 export default function Footer() {
+  const width = useHydratedWidth();
+  const isMobile = width < 960;
+
   return (
-    <View style={styles.footer} accessibilityRole="contentinfo">
-      <View style={styles.container}>
+    <View
+      style={[styles.footer, isMobile && { paddingBottom: 92 }]}
+      accessibilityRole="contentinfo"
+    >
+      <View
+        style={[
+          styles.container,
+          isMobile && { justifyContent: "center", flexDirection: "column" },
+        ]}
+      >
         <View style={styles.left}>
           <Text style={styles.brand}>AT</Text>
           <Text style={styles.name}>

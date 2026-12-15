@@ -232,16 +232,22 @@ export default function SkillsSection() {
 
       {/* Model 1: 4 Balanced 3D Coverflow Slides with Tech Icons */}
       <div className="relative mx-auto flex w-full max-w-6xl items-center justify-center">
-        <Pressable
-          onPress={prevSlide}
-          style={styles.arrowBtn}
-          accessibilityRole="button"
-          accessibilityLabel="Previous skill category"
-        >
-          <ChevronLeft size={18} color={COLORS.textPrimary} />
-        </Pressable>
+        {!isMobile && (
+          <Pressable
+            onPress={prevSlide}
+            style={styles.arrowBtn}
+            accessibilityRole="button"
+            accessibilityLabel="Previous skill category"
+          >
+            <ChevronLeft size={18} color={COLORS.textPrimary} />
+          </Pressable>
+        )}
 
-        <div className="relative flex h-[290px] w-full items-center justify-center overflow-hidden [perspective:1200px]">
+        <div
+          className={`relative flex w-full items-center justify-center overflow-hidden [perspective:1200px] ${
+            isMobile ? "h-[280px]" : "h-[290px]"
+          }`}
+        >
           {COMPACT_SKILL_SLIDES.map((cat, idx) => {
             let offset = idx - activeIndex;
             if (offset > total / 2) offset -= total;
@@ -251,9 +257,9 @@ export default function SkillsSection() {
             const isVisible = isMobile ? absOffset === 0 : absOffset <= 1;
             const isCenter = offset === 0;
 
-            const translateX = isMobile ? offset * 280 : offset * 335;
-            const translateZ = isCenter ? 20 : -90;
-            const rotateY = offset * -16;
+            const translateX = isMobile ? offset * 340 : offset * 335;
+            const translateZ = isMobile ? 0 : isCenter ? 20 : -90;
+            const rotateY = isMobile ? 0 : offset * -16;
             const scale = isCenter ? 1 : 0.9;
             const opacity = isVisible ? (isCenter ? 1 : 0.88) : 0;
 
@@ -268,7 +274,7 @@ export default function SkillsSection() {
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") setActiveIndex(idx);
                 }}
-                className="absolute w-[295px] cursor-pointer transition-all duration-500 ease-out sm:w-[360px]"
+                className="absolute w-[calc(100%-16px)] max-w-[340px] cursor-pointer transition-all duration-500 ease-out sm:w-[360px] sm:max-w-none"
                 style={{
                   zIndex: 20 - absOffset,
                   opacity,
@@ -277,7 +283,9 @@ export default function SkillsSection() {
                 }}
               >
                 <div
-                  className="relative flex min-h-[225px] flex-col justify-start overflow-hidden rounded-2xl border p-6 backdrop-blur-md transition-shadow"
+                  className={`relative flex min-h-[225px] flex-col justify-start overflow-hidden rounded-2xl border backdrop-blur-md transition-shadow ${
+                    isMobile ? "p-4" : "p-6"
+                  }`}
                   style={{
                     background: cat.theme.cardBg,
                     borderColor: isCenter
@@ -333,18 +341,30 @@ export default function SkillsSection() {
           })}
         </div>
 
-        <Pressable
-          onPress={nextSlide}
-          style={styles.arrowBtn}
-          accessibilityRole="button"
-          accessibilityLabel="Next skill category"
-        >
-          <ChevronRight size={18} color={COLORS.textPrimary} />
-        </Pressable>
+        {!isMobile && (
+          <Pressable
+            onPress={nextSlide}
+            style={styles.arrowBtn}
+            accessibilityRole="button"
+            accessibilityLabel="Next skill category"
+          >
+            <ChevronRight size={18} color={COLORS.textPrimary} />
+          </Pressable>
+        )}
       </div>
 
-      {/* Pagination Dots */}
+      {/* Pagination Dots (plus side arrows on mobile so the card never clips) */}
       <View style={styles.dotsRow}>
+        {isMobile && (
+          <Pressable
+            onPress={prevSlide}
+            style={[styles.arrowBtn, styles.mobileArrowBtn]}
+            accessibilityRole="button"
+            accessibilityLabel="Previous skill category"
+          >
+            <ChevronLeft size={16} color={COLORS.textPrimary} />
+          </Pressable>
+        )}
         {COMPACT_SKILL_SLIDES.map((cat, idx) => {
           const active = idx === activeIndex;
           return (
@@ -360,6 +380,16 @@ export default function SkillsSection() {
             />
           );
         })}
+        {isMobile && (
+          <Pressable
+            onPress={nextSlide}
+            style={[styles.arrowBtn, styles.mobileArrowBtn]}
+            accessibilityRole="button"
+            accessibilityLabel="Next skill category"
+          >
+            <ChevronRight size={16} color={COLORS.textPrimary} />
+          </Pressable>
+        )}
       </View>
     </View>
   );
@@ -435,6 +465,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     zIndex: 30,
+  },
+  mobileArrowBtn: {
+    width: 34,
+    height: 34,
+    marginHorizontal: 6,
   },
   cardHeader: {
     flexDirection: "row",

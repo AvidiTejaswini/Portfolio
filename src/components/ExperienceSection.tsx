@@ -22,6 +22,7 @@ import { COLORS, sharedStyles } from "@/theme/rnTheme";
 export default function ExperienceSection() {
   const width = useHydratedWidth();
   const isDesktop = width >= 880;
+  const isCompact = width < 520;
   const [selectedExp, setSelectedExp] = useState<ExperienceItem | null>(null);
 
   useEffect(() => {
@@ -49,16 +50,22 @@ export default function ExperienceSection() {
         <View
           style={[
             styles.splitRow,
-            { flexDirection: isDesktop ? "row" : "column" },
+            {
+              flexDirection: isDesktop ? "row" : "column",
+              alignItems: isDesktop ? "center" : "stretch",
+            },
           ]}
         >
           {/* Left: Clean Minimal Experience Card */}
           <View style={[styles.expCol, { width: isDesktop ? "54%" : "100%" }]}>
             {fullTime.map((exp) => (
-              <Tilt3DCard key={exp.id}>
+              <Tilt3DCard key={exp.id} className="w-full">
                 <Pressable
                   onPress={() => setSelectedExp(exp)}
-                  style={styles.expCard}
+                  style={[
+                    styles.expCard,
+                    { width: "100%", padding: isCompact ? 18 : 24 },
+                  ]}
                   accessibilityRole="button"
                 >
                   <View style={styles.expTopRow}>
@@ -66,14 +73,19 @@ export default function ExperienceSection() {
                       <View style={styles.expCircle}>
                         <Briefcase size={20} color="#ffffff" />
                       </View>
-                      <View style={{ flex: 1 }}>
+                      <View style={{ flex: 1, minWidth: 0 }}>
                         <Text style={styles.expCompany}>{exp.company}</Text>
                         <Text style={styles.expRole}>{exp.role}</Text>
                         <Text style={styles.expDuration}>{exp.duration}</Text>
                       </View>
                     </View>
 
-                    <View style={styles.expRight}>
+                    <View
+                      style={[
+                        styles.expRight,
+                        isCompact && { alignItems: "flex-start", width: "100%" },
+                      ]}
+                    >
                       <Text style={styles.expLocation}>
                         {exp.location || "Hyderabad, India"}
                       </Text>
@@ -89,8 +101,8 @@ export default function ExperienceSection() {
           </View>
 
           {/* Right: Compact Centered 3D Tilt AI Workstation Image */}
-          <div style={{ width: isDesktop ? "42%" : "100%" }}>
-            <Tilt3DCard>
+          <div className="w-full" style={{ width: isDesktop ? "42%" : "100%" }}>
+            <Tilt3DCard className="w-full">
               <div className="overflow-hidden rounded-2xl border border-[#a97291]/25 bg-white/90 p-1.5 shadow-[0_14px_32px_rgba(169,114,145,0.2)]">
                 <img
                   src="/images/experience-ai.jpg"
@@ -183,6 +195,7 @@ const styles = StyleSheet.create({
   subCaption: {
     color: COLORS.textMuted,
     fontSize: 13.5,
+    textAlign: "center",
   },
   splitRow: {
     gap: 28,
@@ -293,7 +306,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 14,
     flex: 1,
-    minWidth: 220,
+    minWidth: 180,
   },
   expCircle: {
     width: 46,

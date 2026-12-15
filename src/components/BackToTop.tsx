@@ -3,9 +3,12 @@
 import React, { useEffect, useState } from "react";
 import { Pressable, StyleSheet } from "react-native";
 import { ArrowUp } from "lucide-react";
+import { useHydratedWidth } from "@/lib/useHydratedWidth";
 import { COLORS } from "@/theme/rnTheme";
 
 export default function BackToTop() {
+  const width = useHydratedWidth();
+  const isMobile = width < 960;
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -21,7 +24,10 @@ export default function BackToTop() {
   return (
     <Pressable
       onPress={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      style={styles.button}
+      style={[
+        styles.button,
+        isMobile && { bottom: 78, right: 14 },
+      ]}
       accessibilityRole="button"
       accessibilityLabel="Back to top"
     >

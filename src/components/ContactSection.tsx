@@ -44,7 +44,7 @@ export default function ContactSection() {
       </View>
 
       {/* Compact 2x2 Grid */}
-      <div className="mx-auto w-full max-w-2xl">
+      <div className="mx-auto w-full max-w-3xl">
         <View
           style={[
             styles.grid,
@@ -53,7 +53,7 @@ export default function ContactSection() {
         >
           {/* Email */}
           <div style={{ width: isTwoCol ? "48.8%" : "100%" }}>
-            <Tilt3DCard>
+            <Tilt3DCard className="w-full">
               <Pressable
                 onPress={() => Linking.openURL(`mailto:${PROFILE.email}`)}
                 style={styles.infoCard}
@@ -61,11 +61,9 @@ export default function ContactSection() {
                 <View style={styles.circleIcon}>
                   <Mail size={18} color="#ffffff" />
                 </View>
-                <View style={{ flex: 1 }}>
+                <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={styles.infoLabel}>Email</Text>
-                  <Text style={styles.infoValue} numberOfLines={1}>
-                    {PROFILE.email}
-                  </Text>
+                  <Text style={styles.infoValue}>{PROFILE.email}</Text>
                 </View>
                 <Pressable onPress={copyEmail} style={styles.copyBtn}>
                   {copied ? (
@@ -83,7 +81,7 @@ export default function ContactSection() {
 
           {/* Phone */}
           <div style={{ width: isTwoCol ? "48.8%" : "100%" }}>
-            <Tilt3DCard>
+            <Tilt3DCard className="w-full">
               <Pressable
                 onPress={() => Linking.openURL(`tel:${PROFILE.phone}`)}
                 style={styles.infoCard}
@@ -91,7 +89,7 @@ export default function ContactSection() {
                 <View style={styles.circleIcon}>
                   <Phone size={18} color="#ffffff" />
                 </View>
-                <View style={{ flex: 1 }}>
+                <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={styles.infoLabel}>Phone</Text>
                   <Text style={styles.infoValue}>{PROFILE.phone}</Text>
                 </View>
@@ -101,7 +99,7 @@ export default function ContactSection() {
 
           {/* LinkedIn */}
           <div style={{ width: isTwoCol ? "48.8%" : "100%" }}>
-            <Tilt3DCard>
+            <Tilt3DCard className="w-full">
               <Pressable
                 onPress={() => Linking.openURL(PROFILE.linkedin)}
                 style={styles.infoCard}
@@ -109,7 +107,7 @@ export default function ContactSection() {
                 <View style={styles.circleIcon}>
                   <LinkedinIcon size={18} color="#ffffff" />
                 </View>
-                <View style={{ flex: 1 }}>
+                <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={styles.infoLabel}>LinkedIn</Text>
                   <Text style={styles.infoValue} numberOfLines={1}>
                     aviditejaswini
@@ -122,12 +120,12 @@ export default function ContactSection() {
 
           {/* Location */}
           <div style={{ width: isTwoCol ? "48.8%" : "100%" }}>
-            <Tilt3DCard>
+            <Tilt3DCard className="w-full">
               <View style={styles.infoCard}>
                 <View style={styles.circleIcon}>
                   <MapPin size={18} color="#ffffff" />
                 </View>
-                <View style={{ flex: 1 }}>
+                <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={styles.infoLabel}>Location</Text>
                   <Text style={styles.infoValue}>{PROFILE.location}</Text>
                 </View>
@@ -165,18 +163,18 @@ const styles = StyleSheet.create({
   infoCard: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
+    gap: 10,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: "rgba(169, 114, 145, 0.22)",
     borderBottomWidth: 3,
     borderBottomColor: "rgba(169, 114, 145, 0.42)",
     backgroundColor: "#ffffff",
-    padding: 14,
+    padding: 13,
   },
   circleIcon: {
-    width: 38,
-    height: 38,
+    width: 36,
+    height: 36,
     borderRadius: 999,
     backgroundColor: "#a97291",
     alignItems: "center",
@@ -190,15 +188,15 @@ const styles = StyleSheet.create({
   },
   infoValue: {
     color: COLORS.textPrimary,
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: "700",
   },
   copyBtn: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: COLORS.borderSubtle,

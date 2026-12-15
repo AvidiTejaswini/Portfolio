@@ -123,7 +123,7 @@ function FairSkinHeroImage() {
             WebkitMaskImage:
               "radial-gradient(circle at 50% 50%, black 80%, transparent 100%)",
           }}
-          className="h-[340px] w-[340px] object-contain mix-blend-multiply sm:h-[430px] sm:w-[430px]"
+          className="h-[260px] w-[260px] object-contain mix-blend-multiply sm:h-[400px] sm:w-[400px] lg:h-[430px] lg:w-[430px]"
         />
       )}
       <canvas
@@ -136,7 +136,7 @@ function FairSkinHeroImage() {
           WebkitMaskImage:
             "radial-gradient(circle at 50% 50%, black 80%, transparent 100%)",
         }}
-        className="h-[340px] w-[340px] object-contain mix-blend-multiply drop-shadow-[0_22px_36px_rgba(169,114,145,0.28)] select-none sm:h-[430px] sm:w-[430px]"
+        className="h-[260px] w-[260px] object-contain mix-blend-multiply drop-shadow-[0_22px_36px_rgba(169,114,145,0.28)] select-none sm:h-[400px] sm:w-[400px] lg:h-[430px] lg:w-[430px]"
       />
     </div>
   );
@@ -333,7 +333,7 @@ const styles = StyleSheet.create({
     maxWidth: 1200,
     width: "100%",
     alignSelf: "center",
-    paddingHorizontal: 24,
+    paddingHorizontal: 16,
     alignItems: "center",
     justifyContent: "space-between",
     gap: 28,

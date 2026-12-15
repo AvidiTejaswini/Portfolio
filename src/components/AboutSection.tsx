@@ -4,9 +4,13 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import Tilt3DCard from "@/components/Tilt3DCard";
 import { PROFILE } from "@/data/portfolio";
+import { useHydratedWidth } from "@/lib/useHydratedWidth";
 import { COLORS, sharedStyles } from "@/theme/rnTheme";
 
 export default function AboutSection() {
+  const width = useHydratedWidth();
+  const isMobile = width < 768;
+
   return (
     <View id="about" style={sharedStyles.sectionContainer}>
       {/* Centered Header */}
@@ -23,9 +27,9 @@ export default function AboutSection() {
             <div className="relative flex items-center justify-center p-2 [perspective:900px]">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute h-52 w-80 -rotate-12 rounded-[100%] border-2 border-[#c9837f]/55 shadow-[0_0_24px_rgba(169,114,145,0.3)]"
+                className="pointer-events-none absolute h-40 w-64 -rotate-12 rounded-[100%] border-2 border-[#c9837f]/55 shadow-[0_0_24px_rgba(169,114,145,0.3)] sm:h-52 sm:w-80"
               />
-              <div className="relative z-10 h-[300px] w-[300px] overflow-hidden rounded-3xl border-2 border-[#f7b7c2] bg-gradient-to-br from-white via-[#fdf1f4] to-[#f6c4e0]/35 p-3 shadow-[0_20px_42px_rgba(169,114,145,0.28)]">
+              <div className="relative z-10 h-[240px] w-[240px] overflow-hidden rounded-3xl border-2 border-[#f7b7c2] bg-gradient-to-br from-white via-[#fdf1f4] to-[#f6c4e0]/35 p-3 shadow-[0_20px_42px_rgba(169,114,145,0.28)] sm:h-[300px] sm:w-[300px]">
                 <img
                   src="/images/avatar-3d.png"
                   alt="Avidi Tejaswini"
@@ -41,11 +45,21 @@ export default function AboutSection() {
           <View style={styles.contentStack}>
             <Text style={styles.whoLabel}>Who am I?</Text>
 
-            <Text style={styles.headline}>
+            <Text
+              style={[
+                styles.headline,
+                isMobile && { fontSize: 22, lineHeight: 30 },
+              ]}
+            >
               I&apos;m {PROFILE.name}, a Full Stack &amp; AI Developer.
             </Text>
 
-            <Text style={styles.bodyText}>
+            <Text
+              style={[
+                styles.bodyText,
+                { textAlign: isMobile ? "left" : "justify" },
+              ]}
+            >
               I am {PROFILE.name}, a creative problem solver and quick learner
               passionate about building fast, reliable web, mobile, and
               AI-powered applications. With strong expertise in Python, Java,
@@ -55,7 +69,12 @@ export default function AboutSection() {
               (Mushroom Mandi) at {PROFILE.company}
             </Text>
 
-            <Text style={styles.bodyText}>
+            <Text
+              style={[
+                styles.bodyText,
+                { textAlign: isMobile ? "left" : "justify" },
+              ]}
+            >
               I hold a Bachelor of Technology (B.Tech) in Computer Science and
               Engineering from Srinivasa Institute of Engineering and Technology
               (2021–2025, CGPA: 8.70) with a Minor in Electronics &amp;
